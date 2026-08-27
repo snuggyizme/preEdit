@@ -9,6 +9,8 @@ const IMG_EXTENSIONS = [
 ]
 
 @export var imageContainer: ImageContainer
+@export var fileNameLabel: Label
+@export var indexLabel: Label
 
 var photos: Array[PhotoData] = []
 var index: int = 0
@@ -61,6 +63,8 @@ func loadFolder(folderPath: String) -> void:
 	photos.sort_custom(func(a: PhotoData, b: PhotoData) -> bool:
 		return a.path.naturalnocasecmp_to(b.path) < 0
 	)
+	
+	showCurrentImage()
 
 func isImage(fileName: String) -> bool:
 	var extension: String = fileName.get_extension().to_lower()
@@ -79,6 +83,9 @@ func showCurrentImage() -> void:
 	
 	var texture: Texture2D = ImageTexture.create_from_image(image)
 	imageContainer.setImage(texture)
+	
+	fileNameLabel.text = photo.path.get_file()
+	indexLabel.text = str(index + 1) + "/" + str(photos.size())
 
 func disableControlFocus(node: Node) -> void:
 	if node is Control:
