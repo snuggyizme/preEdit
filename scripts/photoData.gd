@@ -8,7 +8,7 @@ enum Deposition {
 
 var path: String
 var deposition: Deposition = Deposition.NONE
-var group: String = "other"
+var group: String = ""
 
 func _init(photoPath: String) -> void:
 	path = photoPath

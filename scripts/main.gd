@@ -46,7 +46,7 @@ func _input(event: InputEvent) -> void:
 	
 	if event.keycode == KEY_TAB:
 		if event.shift_pressed:
-			index = posmod(index + 1, photos.size())
+			index = posmod(index - 1, photos.size())
 		else:
 			index = posmod(index + 1, photos.size())
 		
@@ -89,6 +89,7 @@ func _process(_delta: float) -> void:
 		blockTagButtons()
 		
 	elif not lastProjectOpen:
+		await get_tree().physics_frame
 		_onSetTagKeep()
 	
 	groupField.editable = projectOpen
@@ -137,7 +138,13 @@ func _onProjectNameFieldEditingToggled(toggledOn: bool) -> void:
 		projectNameField.text = projectName
 
 func _onGroupSubmitted(newText: String) -> void:
-	groups.append(newText)
+	if newText.is_empty():
+		return
+	
+	if newText not in groups:
+		groups.append(newText)
+	
+	photos[index].group = newText
 
 func resetTagButtons() -> void:
 	tagButtonDelete.disabled = false
@@ -152,7 +159,6 @@ func blockTagButtons() -> void:
 	tagButtonKeep.disabled = true
 	tagButtonExport.disabled = true
 	tagButtonExportHard.disabled = true
-
 
 func _workerImageTask() -> void:
 	if photos.is_empty():
@@ -211,6 +217,23 @@ func threadReturnImage(image: Image) -> void:
 	
 	fileNameLabel.text = photos[index].path.get_file()
 	indexLabel.text = str(index + 1) + "/" + str(photos.size())
+	
+	correctDisabling()
+	groupField.text = photos[index].group
+
+func correctDisabling() -> void:
+	resetTagButtons()
+	match photos[index].deposition:
+		PhotoData.Deposition.NONE:
+			tagButtonKeep.disabled = true
+		PhotoData.Deposition.DELETE_MEM:
+			tagButtonDelete.disabled = true
+		PhotoData.Deposition.DELETE_SRC:
+			tagButtonDeleteHard.disabled = true
+		PhotoData.Deposition.DELETE_MEM_EXPORT:
+			tagButtonExport.disabled = true
+		PhotoData.Deposition.DELETE_SRC_EXPORT:
+			tagButtonExportHard.disabled = true
 
 func disableControlFocus(node: Node) -> void:
 	if node is Control:
@@ -224,7 +247,39 @@ func disableControlFocus(node: Node) -> void:
 		disableControlFocus(child)
 
 func groupBack() -> void:
-	pass
+	var currentGroupIndex := groups.find(photos[index].group)
+	var nextGroupIndex := currentGroupIndex - 1
+	
+	if currentGroupIndex == -1:
+		nextGroupIndex = groups.size() - 1
+	
+	if nextGroupIndex < 0:
+		photos[index].group = ""
+	else:
+		photos[index].group = groups[nextGroupIndex]
+	
+	groupField.text = photos[index].group
+
 
 func groupForward() -> void:
-	pass
+	var currentGroupIndex := groups.find(photos[index].group)
+	var nextGroupIndex := currentGroupIndex + 1
+	
+	if currentGroupIndex == -1:
+		nextGroupIndex = 0
+	
+	if nextGroupIndex >= groups.size():
+		photos[index].group = ""
+	else:
+		photos[index].group = groups[nextGroupIndex]
+	
+	groupField.text = photos[index].group
+
+func _onGroupCullingTimerTimeout() -> void:
+	var actualGroups: Array[String] = []
+	for i in photos:
+		actualGroups.append(i.group)
+	
+	for i in groups:
+		if i not in actualGroups:
+			groups.erase(i)

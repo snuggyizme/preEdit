@@ -113,6 +113,9 @@ tagButtonExportHard = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/
 projectNameField = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/ProjectNameField")
 groupField = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/GroupField")
 
+[node name="Timer" type="Timer" parent="." unique_id=1615464973]
+autostart = true
+
 [node name="FileDialog" type="FileDialog" parent="." unique_id=1227826207]
 oversampling_override = 1.0
 title = "Open a Directory"
@@ -350,6 +353,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[connection signal="timeout" from="Timer" to="." method="_onGroupCullingTimerTimeout"]
 [connection signal="dir_selected" from="FileDialog" to="." method="_onFileDialogDirSelected"]
 [connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/TextureButton" to="VBoxContainer/Panel/HBoxContainer/TextureButton" method="_onPressed"]
 [connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/NewSession" to="." method="_onNewSessionPressed"]

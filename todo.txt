@@ -1,6 +1,3 @@
-- Functional Q/A/S/D/F (Make buttons unavaliable - also make buttons work)
 - Drop down menu settings for double tap and for auto advance
-- Groups array, W/E.
-- R functionality, the same as the textbox.
 - Export and Reduce
 - "!" thing on Esdee
