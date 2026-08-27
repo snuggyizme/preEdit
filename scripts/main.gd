@@ -11,6 +11,7 @@ const IMG_EXTENSIONS = [
 @export var imageContainer: ImageContainer
 @export var fileNameLabel: Label
 @export var indexLabel: Label
+@export var fileDialog: FileDialog
 
 var photos: Array[PhotoData] = []
 var index: int = 0
@@ -34,10 +35,14 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		showCurrentImage()
 
 func _onNewSessionPressed() -> void:
-	loadFolder("res://assets/sprites/buttons")
+	fileDialog.popup_centered_ratio()
+
+func _onFileDialogDirSelected(dir: String) -> void:
+	loadFolder(dir)
 
 func loadFolder(folderPath: String) -> void:
 	photos.clear()
+	index = 0
 	
 	var dir := DirAccess.open(folderPath)
 	
