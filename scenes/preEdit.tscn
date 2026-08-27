@@ -7,6 +7,7 @@
 [ext_resource type="Theme" uid="uid://cfh22y82f1krh" path="res://assets/themes/button.tres" id="4_f43x0"]
 [ext_resource type="Texture2D" uid="uid://c7ea507qec10x" path="res://assets/sprites/buttons/trash.png" id="4_lb0bf"]
 [ext_resource type="Texture2D" uid="uid://cqlbr4hhpiiet" path="res://assets/sprites/buttons/plus.png" id="5_7chce"]
+[ext_resource type="Script" uid="uid://cah8xittfrrmf" path="res://scripts/esdee.gd" id="5_f5qfg"]
 [ext_resource type="Texture2D" uid="uid://bpef7e2owb50" path="res://assets/sprites/buttons/arrowRight.png" id="7_2nppj"]
 [ext_resource type="Script" uid="uid://bk74e7ywgjdwf" path="res://scripts/imageControl.gd" id="7_233qu"]
 [ext_resource type="FontFile" uid="uid://c2mchy5js6pxu" path="res://assets/fonts/DMMono-Medium.ttf" id="8_2nppj"]
@@ -133,10 +134,13 @@ layout_mode = 2
 
 [node name="TextureButton" type="TextureButton" parent="VBoxContainer/Panel/HBoxContainer" unique_id=647071667]
 layout_mode = 2
+offset_transform_enabled = true
 texture_normal = ExtResource("1_35r7e")
 texture_pressed = ExtResource("2_6gt8c")
 texture_hover = ExtResource("3_lb0bf")
 stretch_mode = 5
+script = ExtResource("5_f5qfg")
+scaleBoost = Vector2(1.4, 2.2)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Panel/HBoxContainer" unique_id=1966920658]
 layout_mode = 2
@@ -338,5 +342,6 @@ grow_vertical = 2
 mouse_filter = 2
 
 [connection signal="dir_selected" from="FileDialog" to="." method="_onFileDialogDirSelected"]
+[connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/TextureButton" to="VBoxContainer/Panel/HBoxContainer/TextureButton" method="_onPressed"]
 [connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/NewSession" to="." method="_onNewSessionPressed"]
 [connection signal="text_changed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/ProjectNameField" to="." method="_onProjectNameFieldTextChanged"]
