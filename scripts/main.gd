@@ -7,6 +7,7 @@ const IMG_EXTENSIONS = [
 	"webp",
 	"bmp",
 ]
+const MAX_SIZE: int = 4096 * 2
 
 @export var imageContainer: ImageContainer
 @export var fileNameLabel: Label
@@ -22,7 +23,6 @@ const IMG_EXTENSIONS = [
 
 var photos: Array[PhotoData] = []
 var index: int = 0
-var images: Array[Image] = []
 var projectName: String = String.num_uint64(
 	int(Time.get_unix_time_from_system()), 16, true
 )
@@ -30,6 +30,12 @@ var projectOpen: bool = false
 var lastProjectOpen: bool = false
 var neverSetNameBefore: bool = true
 var groups: Array[String] = []
+var imageTaskId: int = -1
+var imageTaskRequest: int = 0
+var completedImageRequest: int = -1
+var pendingImage: Image
+var pendingImageMutex := Mutex.new()
+var requestedImagePath: String = ""
 
 func _ready() -> void:
 	disableControlFocus(self)
@@ -81,9 +87,21 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		groupForward()
 
 func _process(_delta: float) -> void:
-	for i in images:
-		threadReturnImage(i)
-		images.erase(i)
+	if imageTaskId != -1 and WorkerThreadPool.is_task_completed(imageTaskId):
+		WorkerThreadPool.wait_for_task_completion(imageTaskId)
+		imageTaskId = -1
+		
+		pendingImageMutex.lock()
+		var image := pendingImage
+		var requestId := completedImageRequest
+		pendingImage = null
+		pendingImageMutex.unlock()
+		
+		if requestId == imageTaskRequest:
+			threadReturnImage(image)
+		else:
+			# Override
+			startImageLoad()
 	
 	if not projectOpen:
 		blockTagButtons()
@@ -133,7 +151,7 @@ func _onSetTagExportDeleteSrc() -> void:
 	photos[index].deposition = PhotoData.Deposition.DELETE_SRC_EXPORT
 
 func _onProjectNameFieldEditingToggled(toggledOn: bool) -> void:
-	if toggledOn and neverSetNameBefore:
+	if toggledOn and neverSetNameBefore and projectOpen:
 		neverSetNameBefore = false
 		projectNameField.text = projectName
 
@@ -160,14 +178,26 @@ func blockTagButtons() -> void:
 	tagButtonExport.disabled = true
 	tagButtonExportHard.disabled = true
 
-func _workerImageTask() -> void:
-	if photos.is_empty():
-		return
+func _workerImageTask(path: String, requestId: int) -> void:
+	var image := Image.load_from_file(path)
 	
-	var photo: PhotoData = photos[index]
-	var image: Image = Image.load_from_file(photo.path)
+	if image != null:
+		if image.get_width() > MAX_SIZE or image.get_height() > MAX_SIZE:
+			var imgScale := float(MAX_SIZE) / maxf(
+				image.get_width(),
+				image.get_height()
+			)
+			
+			var newSize := Vector2i(
+				Vector2(image.get_size()) * imgScale
+			)
+			
+			image.resize(newSize.x, newSize.y)
 	
-	images.append(image)
+	pendingImageMutex.lock()
+	pendingImage = image
+	completedImageRequest = requestId
+	pendingImageMutex.unlock()
 
 func loadFolder(folderPath: String) -> void:
 	photos.clear()
@@ -206,7 +236,23 @@ func isImage(fileName: String) -> bool:
 	return ( extension in IMG_EXTENSIONS )
 
 func showCurrentImage() -> void:
-	WorkerThreadPool.add_task(_workerImageTask)
+	imageTaskRequest += 1
+	
+	if imageTaskId == -1:
+		startImageLoad()
+
+func startImageLoad() -> void:
+	if photos.is_empty():
+		return
+	
+	requestedImagePath = photos[index].path
+	
+	imageTaskId = WorkerThreadPool.add_task(
+		_workerImageTask.bind(
+			requestedImagePath,
+			imageTaskRequest
+		)
+	)
 	
 func threadReturnImage(image: Image) -> void:
 	if image == null:
@@ -215,7 +261,10 @@ func threadReturnImage(image: Image) -> void:
 	var texture: Texture2D = ImageTexture.create_from_image(image)
 	imageContainer.setImage(texture)
 	
-	fileNameLabel.text = photos[index].path.get_file()
+	var fileName: String = photos[index].path.get_file()
+	if fileName.length() > 35:
+		fileName = fileName.left(32) + "..."
+	fileNameLabel.text = fileName
 	indexLabel.text = str(index + 1) + "/" + str(photos.size())
 	
 	correctDisabling()

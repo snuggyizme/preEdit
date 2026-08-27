@@ -13,6 +13,7 @@
 [ext_resource type="FontFile" uid="uid://c2mchy5js6pxu" path="res://assets/fonts/DMMono-Medium.ttf" id="8_2nppj"]
 [ext_resource type="Shader" uid="uid://buuvyffq878ya" path="res://shaders/lines.gdshader" id="9_27685"]
 [ext_resource type="Texture2D" uid="uid://t3yaejhdsqtf" path="res://assets/sprites/buttons/tick.png" id="11_hxe7w"]
+[ext_resource type="Script" uid="uid://0855tab0klut" path="res://scripts/fpsCounter.gd" id="12_f5qfg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 bg_color = Color(0.11119685, 0.11119685, 0.11119678, 1)
@@ -312,6 +313,16 @@ expand_to_text_length = true
 context_menu_enabled = false
 emoji_menu_enabled = false
 metadata/ignoreDisableControlFocus = true
+
+[node name="Padding7" type="Control" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=1172205643]
+custom_minimum_size = Vector2(32, 15)
+layout_mode = 2
+
+[node name="FPS" type="Label" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=36203424]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_2nppj")
+text = "00"
+script = ExtResource("12_f5qfg")
 
 [node name="Padding2" type="Control" parent="VBoxContainer/Panel/HBoxContainer" unique_id=402179213]
 custom_minimum_size = Vector2(15, 15)

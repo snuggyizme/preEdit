@@ -14,6 +14,7 @@ const NOTHING: Texture2D = preload("res://assets/sprites/assorted/nothing.png")
 var zoom: float = 1.0
 var imgOffset := Vector2.ZERO
 var panning := false
+var currentImage: Image
 
 func _ready() -> void:
 	setImage.call_deferred(NOTHING)
@@ -43,14 +44,13 @@ func _input(event: InputEvent) -> void:
 func _physics_process(_delta: float) -> void:
 	if textureRect.get_rect().has_point(get_global_mouse_position()):
 		var mousePos: Vector2 = textureRect.get_local_mouse_position()
-		var img: Image = textureRect.texture.get_image()
 		
-		var imgSize := Vector2(img.get_width(), img.get_height())
+		var imgSize := Vector2(currentImage.get_width(), currentImage.get_height())
 		var rectScale: Vector2 = imgSize / textureRect.size
 		var rectPixel := Vector2i(rectScale * mousePos)
 		rectPixel = rectPixel.clamp(Vector2.ZERO, imgSize - Vector2.ONE)
 		
-		var colour: Color = img.get_pixelv(rectPixel)
+		var colour: Color = currentImage.get_pixelv(rectPixel)
 		
 		colourLabel.text = colour.to_html(false)
 		
@@ -74,10 +74,15 @@ func updateImageTransform() -> void:
 
 func setImage(texture: Texture2D) -> void:
 	textureRect.texture = texture
+	currentImage =  texture.get_image()
 	fitImage()
 	
 	var texSize = texture.get_size()
-	sizeLabel.text = si(texSize.x) + ":" + si(texSize.y) + " ( " + si(texSize.x * texSize.y) + " )"
+	sizeLabel.text = (
+		si(int(texSize.x)) + ":" +
+		si(int(texSize.y)) + "   ( " +
+		si(int(texSize.x * texSize.y)) + " )"
+	)
 
 func si(i: int) -> String: # si = stringInt
 	return str(i).rstrip(".0")
