@@ -12,7 +12,6 @@
 [ext_resource type="Script" uid="uid://bk74e7ywgjdwf" path="res://scripts/imageControl.gd" id="7_233qu"]
 [ext_resource type="FontFile" uid="uid://c2mchy5js6pxu" path="res://assets/fonts/DMMono-Medium.ttf" id="8_2nppj"]
 [ext_resource type="Shader" uid="uid://buuvyffq878ya" path="res://shaders/lines.gdshader" id="9_27685"]
-[ext_resource type="Texture2D" uid="uid://btnurg2vamp4k" path="res://assets/sprites/buttons/ring.png" id="10_ggqqr"]
 [ext_resource type="Texture2D" uid="uid://t3yaejhdsqtf" path="res://assets/sprites/buttons/tick.png" id="11_hxe7w"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
@@ -94,7 +93,7 @@ shader_parameter/lineCount = 4.7690001790275005
 shader_parameter/lineWidth = 0.5
 shader_parameter/speed = 0.05000047737500068
 
-[node name="PreEdit" type="Control" unique_id=1320775525 node_paths=PackedStringArray("imageContainer", "fileNameLabel", "indexLabel", "fileDialog")]
+[node name="PreEdit" type="Control" unique_id=1320775525 node_paths=PackedStringArray("imageContainer", "fileNameLabel", "indexLabel", "fileDialog", "tagButtonDelete", "tagButtonDeleteHard", "tagButtonKeep", "tagButtonExport", "tagButtonExportHard", "projectNameField", "groupField")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -106,6 +105,13 @@ imageContainer = NodePath("VBoxContainer/ImageViewport/ImageContainer")
 fileNameLabel = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/FileName")
 indexLabel = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/Index")
 fileDialog = NodePath("FileDialog")
+tagButtonDelete = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/Delete")
+tagButtonDeleteHard = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/DeleteSrc")
+tagButtonKeep = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/Keep")
+tagButtonExport = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/Export")
+tagButtonExportHard = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/ExportDeleteSrc")
+projectNameField = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/ProjectNameField")
+groupField = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/GroupField")
 
 [node name="FileDialog" type="FileDialog" parent="." unique_id=1227826207]
 oversampling_override = 1.0
@@ -179,9 +185,12 @@ icon = ExtResource("4_lb0bf")
 layout_mode = 2
 theme = ExtResource("4_f43x0")
 theme_override_styles/normal = SubResource("StyleBoxFlat_2nppj")
-disabled = true
 text = "Export and Reduce"
 icon = ExtResource("7_2nppj")
+
+[node name="Padding2" type="Control" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer" unique_id=261600145]
+custom_minimum_size = Vector2(35, 15)
+layout_mode = 2
 
 [node name="ProjectNameField" type="LineEdit" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer" unique_id=542104835]
 layout_mode = 2
@@ -259,11 +268,11 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_hxe7w")
 text = "Delete"
 icon = ExtResource("4_lb0bf")
 
-[node name="DeleteLocal" type="Button" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=1480200632]
+[node name="DeleteSrc" type="Button" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=1480200632]
 layout_mode = 2
 theme = ExtResource("4_f43x0")
 theme_override_styles/normal = SubResource("StyleBoxFlat_hxe7w")
-text = "Delete Local"
+text = "Delete Src"
 icon = ExtResource("4_lb0bf")
 
 [node name="Keep" type="Button" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=1075565660]
@@ -271,7 +280,7 @@ layout_mode = 2
 theme = ExtResource("4_f43x0")
 theme_override_styles/normal = SubResource("StyleBoxFlat_ggqqr")
 text = "Keep"
-icon = ExtResource("10_ggqqr")
+icon = ExtResource("7_2nppj")
 
 [node name="Export" type="Button" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=125871166]
 layout_mode = 2
@@ -280,11 +289,11 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_f5qfg")
 text = "Export"
 icon = ExtResource("11_hxe7w")
 
-[node name="ExportDeleteLocal" type="Button" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=912944400]
+[node name="ExportDeleteSrc" type="Button" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=912944400]
 layout_mode = 2
 theme = ExtResource("4_f43x0")
 theme_override_styles/normal = SubResource("StyleBoxFlat_fye5y")
-text = "Export and Delete Local"
+text = "Export and Delete Src"
 icon = ExtResource("11_hxe7w")
 
 [node name="Padding6" type="Control" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=190613528]
@@ -344,4 +353,11 @@ mouse_filter = 2
 [connection signal="dir_selected" from="FileDialog" to="." method="_onFileDialogDirSelected"]
 [connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/TextureButton" to="VBoxContainer/Panel/HBoxContainer/TextureButton" method="_onPressed"]
 [connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/NewSession" to="." method="_onNewSessionPressed"]
+[connection signal="editing_toggled" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/ProjectNameField" to="." method="_onProjectNameFieldEditingToggled"]
 [connection signal="text_changed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/ProjectNameField" to="." method="_onProjectNameFieldTextChanged"]
+[connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/Delete" to="." method="_onSetTagDelete"]
+[connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/DeleteSrc" to="." method="_onSetTagDeleteSrc"]
+[connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/Keep" to="." method="_onSetTagKeep"]
+[connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/Export" to="." method="_onSetTagExport"]
+[connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/ExportDeleteSrc" to="." method="_onSetTagExportDeleteSrc"]
+[connection signal="text_submitted" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/GroupField" to="." method="_onGroupSubmitted"]
