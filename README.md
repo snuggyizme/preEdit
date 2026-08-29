@@ -14,3 +14,4 @@ Each photo in the slideshow has a 'group' field you can access by clicking on it
 PreEdit doesn't store anything locally - unless you press Export and Reduce, nothing will happen to your computer if you're just going through the slideshow and you close it, it crashes, etc. Be wary when using Delete Src and Export & Delete Src - I'm a hobbyist programmer. Do. Not. Trust. My. Skills.
 
 Okay bye!
+And btw the little guy in the corner is named Esdee :3 He's an SD card (or maybe just the slot?). Don't judge my 1AM thought process, idk why I thought a rectangle was the way to represent that
