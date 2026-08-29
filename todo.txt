@@ -1,0 +1,12 @@
+- Drop down menu settings for double tap and for auto advance
+- Export and Reduce
+- "!" thing on Esdee
+
+test notes:
+	i love him.png - keep
+	laterite.png - delete src
+	rror.png - delete
+	shutinoage.png - export
+	Untitled.png - delete src
+	Untitlestarafd.png - export
+	yhim.png - export delete src

@@ -1,0 +1,432 @@
+[gd_scene format=3 uid="uid://dq4u1ckcuwqux"]
+
+[ext_resource type="Texture2D" uid="uid://dp3yar0q43np" path="res://assets/sprites/logos/preEditLogo.png" id="1_35r7e"]
+[ext_resource type="Script" uid="uid://cse0gjm1sbhrm" path="res://scripts/main.gd" id="1_sfy8m"]
+[ext_resource type="Texture2D" uid="uid://bm54ngun1r8nc" path="res://assets/sprites/logos/preEditLogoPress.png" id="2_6gt8c"]
+[ext_resource type="Texture2D" uid="uid://d15bih1a8ratk" path="res://assets/sprites/logos/preEditLogoHover.png" id="3_lb0bf"]
+[ext_resource type="Theme" uid="uid://cfh22y82f1krh" path="res://assets/themes/button.tres" id="4_f43x0"]
+[ext_resource type="Texture2D" uid="uid://c7ea507qec10x" path="res://assets/sprites/buttons/trash.png" id="4_lb0bf"]
+[ext_resource type="Texture2D" uid="uid://cqlbr4hhpiiet" path="res://assets/sprites/buttons/plus.png" id="5_7chce"]
+[ext_resource type="Script" uid="uid://cah8xittfrrmf" path="res://scripts/esdee.gd" id="5_f5qfg"]
+[ext_resource type="Texture2D" uid="uid://bpef7e2owb50" path="res://assets/sprites/buttons/arrowRight.png" id="7_2nppj"]
+[ext_resource type="Script" uid="uid://bk74e7ywgjdwf" path="res://scripts/imageControl.gd" id="7_233qu"]
+[ext_resource type="FontFile" uid="uid://c2mchy5js6pxu" path="res://assets/fonts/DMMono-Medium.ttf" id="8_2nppj"]
+[ext_resource type="Shader" uid="uid://buuvyffq878ya" path="res://shaders/lines.gdshader" id="9_27685"]
+[ext_resource type="Texture2D" uid="uid://faiuqu4vnjq3" path="res://assets/sprites/assorted/warning.png" id="11_fye5y"]
+[ext_resource type="Texture2D" uid="uid://t3yaejhdsqtf" path="res://assets/sprites/buttons/tick.png" id="11_hxe7w"]
+[ext_resource type="Script" uid="uid://2fulmn0y3wx6" path="res://scripts/warning.gd" id="11_lloxc"]
+[ext_resource type="Script" uid="uid://0855tab0klut" path="res://scripts/fpsCounter.gd" id="12_f5qfg"]
+[ext_resource type="AudioStream" uid="uid://j72r0ngl4qmu" path="res://assets/sfx/esdee.wav" id="17_bldbt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0.11119685, 0.11119685, 0.11119678, 1)
+shadow_size = 15
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6gt8c"]
+bg_color = Color(0.14406255, 0.14406255, 0.14406255, 1)
+corner_radius_top_left = 25
+corner_radius_bottom_right = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mgtg6"]
+content_margin_right = 5.0
+bg_color = Color(0.14632583, 0.7400739, 0.3554997, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_idhui"]
+content_margin_right = 5.0
+bg_color = Color(0.74824417, 0.16802904, 0.16593191, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2nppj"]
+content_margin_right = 5.0
+bg_color = Color(0.54524976, 0.16500002, 0.75, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lloxc"]
+content_margin_right = 10.0
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_lloxc"]
+base_font = ExtResource("8_2nppj")
+variation_embolden = 0.85
+variation_transform = Transform2D(1, 0.28, 0, 1, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_27685"]
+bg_color = Color(0.14406255, 0.14406255, 0.14406255, 1)
+corner_radius_top_left = 25
+corner_radius_bottom_right = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ggqqr"]
+content_margin_right = 5.0
+bg_color = Color(0.87, 0.71021, 0.36540002, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hxe7w"]
+content_margin_right = 5.0
+bg_color = Color(0.7490196, 0.16862746, 0.16470589, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f5qfg"]
+content_margin_right = 5.0
+bg_color = Color(0.14509805, 0.7411765, 0.35686275, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fye5y"]
+content_margin_right = 5.0
+bg_color = Color(0.10199999, 0.51, 0.19719999, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_233qu"]
+shader = ExtResource("9_27685")
+shader_parameter/lineColour = Color(0.06, 0.06, 0.06, 1)
+shader_parameter/bgColour = Color(0.03529412, 0.03529412, 0.03529412, 1)
+shader_parameter/lineCount = 4.7690001790275005
+shader_parameter/lineWidth = 0.5
+shader_parameter/speed = 0.05000047737500068
+
+[node name="PreEdit" type="Control" unique_id=1320775525 node_paths=PackedStringArray("imageContainer", "fileNameLabel", "indexLabel", "fileDialog", "tagButtonDelete", "tagButtonDeleteHard", "tagButtonKeep", "tagButtonExport", "tagButtonExportHard", "projectNameField", "groupField", "autoAdvanceCheckBox", "popup")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sfy8m")
+imageContainer = NodePath("VBoxContainer/ImageViewport/ImageContainer")
+fileNameLabel = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/FileName")
+indexLabel = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/Index")
+fileDialog = NodePath("FileDialog")
+tagButtonDelete = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/Delete")
+tagButtonDeleteHard = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/DeleteSrc")
+tagButtonKeep = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/Keep")
+tagButtonExport = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/Export")
+tagButtonExportHard = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/ExportDeleteSrc")
+projectNameField = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/ProjectNameField")
+groupField = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/GroupField")
+autoAdvanceCheckBox = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/AutoAdvanceCheckBox")
+popup = NodePath("VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/Warning")
+
+[node name="Timer" type="Timer" parent="." unique_id=1615464973]
+autostart = true
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=1227826207]
+oversampling_override = 1.0
+title = "Open a Directory"
+position = Vector2i(0, 36)
+file_mode = 2
+access = 2
+use_native_dialog = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2024063034]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Panel" type="PanelContainer" parent="VBoxContainer" unique_id=806574712]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Panel" unique_id=615291294]
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/Panel/HBoxContainer" unique_id=647071667 node_paths=PackedStringArray("streamPlayer")]
+layout_mode = 2
+offset_transform_enabled = true
+texture_normal = ExtResource("1_35r7e")
+texture_pressed = ExtResource("2_6gt8c")
+texture_hover = ExtResource("3_lb0bf")
+stretch_mode = 5
+script = ExtResource("5_f5qfg")
+scaleBoost = Vector2(1.4, 2.2)
+streamPlayer = NodePath("AudioStreamPlayer2D")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="VBoxContainer/Panel/HBoxContainer/TextureButton" unique_id=1196332163]
+stream = ExtResource("17_bldbt")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Panel/HBoxContainer" unique_id=1966920658]
+layout_mode = 2
+
+[node name="Padding" type="Control" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer" unique_id=1274710263]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+
+[node name="Buttons" type="PanelContainer" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer" unique_id=196148966]
+custom_minimum_size = Vector2(1730, 40)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6gt8c")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons" unique_id=1533868591]
+layout_mode = 2
+
+[node name="Padding" type="Control" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer" unique_id=186298637]
+custom_minimum_size = Vector2(35, 15)
+layout_mode = 2
+
+[node name="NewSession" type="Button" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer" unique_id=934309467]
+layout_mode = 2
+theme = ExtResource("4_f43x0")
+theme_override_styles/normal = SubResource("StyleBoxFlat_mgtg6")
+text = "New Session"
+icon = ExtResource("5_7chce")
+
+[node name="EndSession" type="Button" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer" unique_id=1842021136]
+layout_mode = 2
+theme = ExtResource("4_f43x0")
+theme_override_styles/normal = SubResource("StyleBoxFlat_idhui")
+text = "End Session"
+icon = ExtResource("4_lb0bf")
+
+[node name="ExportAndReduce" type="Button" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer" unique_id=2115389157]
+layout_mode = 2
+theme = ExtResource("4_f43x0")
+theme_override_styles/normal = SubResource("StyleBoxFlat_2nppj")
+text = "Export and Reduce"
+icon = ExtResource("7_2nppj")
+
+[node name="Padding2" type="Control" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer" unique_id=261600145]
+custom_minimum_size = Vector2(35, 15)
+layout_mode = 2
+
+[node name="ProjectNameField" type="LineEdit" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer" unique_id=542104835]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_2nppj")
+placeholder_text = "Project Name"
+max_length = 36
+expand_to_text_length = true
+context_menu_enabled = false
+emoji_menu_enabled = false
+metadata/ignoreDisableControlFocus = true
+
+[node name="Padding3" type="Control" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer" unique_id=570804889]
+custom_minimum_size = Vector2(55, 15)
+layout_mode = 2
+
+[node name="AutoAdvanceCheckBox" type="CheckBox" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer" unique_id=1144534489]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_2nppj")
+button_pressed = true
+text = "Auto-advance"
+
+[node name="Padding4" type="Control" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer" unique_id=1047488595]
+custom_minimum_size = Vector2(12, 15)
+layout_mode = 2
+
+[node name="Warning" type="PanelContainer" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer" unique_id=5549965 node_paths=PackedStringArray("label")]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lloxc")
+script = ExtResource("11_lloxc")
+time = 2.4
+label = NodePath("HBoxContainer/Label")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/Warning" unique_id=1575334730]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/Warning/HBoxContainer" unique_id=599482294]
+layout_mode = 2
+texture = ExtResource("11_fye5y")
+expand_mode = 2
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/Warning/HBoxContainer" unique_id=384199015]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6745098, 0.19607843, 0.19607843, 1)
+theme_override_fonts/font = SubResource("FontVariation_lloxc")
+text = "Warning text here"
+
+[node name="Info" type="PanelContainer" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer" unique_id=781303072]
+custom_minimum_size = Vector2(1730, 40)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_27685")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info" unique_id=890576682]
+layout_mode = 2
+
+[node name="Padding" type="Control" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=933754950]
+custom_minimum_size = Vector2(35, 15)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=334147008]
+z_index = 6
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.4, 0.4)
+offset_transform_rotation = 0.7853982
+
+[node name="ColourLabel" type="Label" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=2054625437]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_2nppj")
+text = "FFFFFF"
+
+[node name="Padding2" type="Control" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=698510205]
+custom_minimum_size = Vector2(32, 15)
+layout_mode = 2
+
+[node name="FileName" type="Label" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=205591442]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_2nppj")
+
+[node name="Padding3" type="Control" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=1638622062]
+custom_minimum_size = Vector2(32, 15)
+layout_mode = 2
+
+[node name="Index" type="Label" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=1871956610]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_2nppj")
+text = "00/00"
+
+[node name="Padding4" type="Control" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=483202042]
+custom_minimum_size = Vector2(32, 15)
+layout_mode = 2
+
+[node name="Size" type="Label" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=1167418990]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_2nppj")
+
+[node name="Padding5" type="Control" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=129052540]
+custom_minimum_size = Vector2(32, 15)
+layout_mode = 2
+
+[node name="Keep" type="Button" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=1075565660]
+layout_mode = 2
+theme = ExtResource("4_f43x0")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ggqqr")
+text = "Keep"
+icon = ExtResource("7_2nppj")
+
+[node name="DeleteSrc" type="Button" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=1480200632]
+layout_mode = 2
+theme = ExtResource("4_f43x0")
+theme_override_styles/normal = SubResource("StyleBoxFlat_hxe7w")
+text = "Delete Src"
+icon = ExtResource("4_lb0bf")
+
+[node name="Delete" type="Button" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=1000129583]
+layout_mode = 2
+theme = ExtResource("4_f43x0")
+theme_override_styles/normal = SubResource("StyleBoxFlat_hxe7w")
+text = "Delete"
+icon = ExtResource("4_lb0bf")
+
+[node name="Export" type="Button" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=125871166]
+layout_mode = 2
+theme = ExtResource("4_f43x0")
+theme_override_styles/normal = SubResource("StyleBoxFlat_f5qfg")
+text = "Export"
+icon = ExtResource("11_hxe7w")
+
+[node name="ExportDeleteSrc" type="Button" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=912944400]
+layout_mode = 2
+theme = ExtResource("4_f43x0")
+theme_override_styles/normal = SubResource("StyleBoxFlat_fye5y")
+text = "Export and Delete Src"
+icon = ExtResource("11_hxe7w")
+
+[node name="Padding6" type="Control" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=190613528]
+custom_minimum_size = Vector2(32, 15)
+layout_mode = 2
+
+[node name="GroupField" type="LineEdit" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=355992882]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_2nppj")
+placeholder_text = "Group"
+max_length = 36
+expand_to_text_length = true
+context_menu_enabled = false
+emoji_menu_enabled = false
+metadata/ignoreDisableControlFocus = true
+
+[node name="Padding7" type="Control" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=1172205643]
+custom_minimum_size = Vector2(32, 15)
+layout_mode = 2
+
+[node name="FPS" type="Label" parent="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer" unique_id=36203424]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_2nppj")
+text = "00"
+script = ExtResource("12_f5qfg")
+
+[node name="Padding2" type="Control" parent="VBoxContainer/Panel/HBoxContainer" unique_id=402179213]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+
+[node name="ImageViewport" type="Control" parent="VBoxContainer" unique_id=1234705770]
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ImageContainer" type="Control" parent="VBoxContainer/ImageViewport" unique_id=393907975 node_paths=PackedStringArray("textureRect", "colourLabel", "colourLabelPetRect", "sizeLabel")]
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 948.0
+script = ExtResource("7_233qu")
+textureRect = NodePath("TextureRect")
+minZoom = 0.2
+maxZoom = 6.0
+colourLabel = NodePath("../../Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/ColourLabel")
+colourLabelPetRect = NodePath("../../Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/ColorRect")
+sizeLabel = NodePath("../../Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/Size")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/ImageViewport/ImageContainer" unique_id=725022455]
+layout_mode = 0
+offset_right = 286.0
+offset_bottom = 286.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bg" type="ColorRect" parent="VBoxContainer/ImageViewport" unique_id=979731067]
+z_index = -5
+material = SubResource("ShaderMaterial_233qu")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="timeout" from="Timer" to="." method="_onGroupCullingTimerTimeout"]
+[connection signal="dir_selected" from="FileDialog" to="." method="_onFileDialogDirSelected"]
+[connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/TextureButton" to="VBoxContainer/Panel/HBoxContainer/TextureButton" method="_onPressed"]
+[connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/NewSession" to="." method="_onNewSessionPressed"]
+[connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/EndSession" to="." method="_onEndSessionPressed"]
+[connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/ExportAndReduce" to="." method="_onExportAndReduceButtonPressed"]
+[connection signal="editing_toggled" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/ProjectNameField" to="." method="_onProjectNameFieldEditingToggled"]
+[connection signal="text_changed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/ProjectNameField" to="." method="_onProjectNameFieldTextChanged"]
+[connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/AutoAdvanceCheckBox" to="." method="_onAutoAdvanceCheckBoxPressed"]
+[connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/Keep" to="." method="_onSetTagKeep"]
+[connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/DeleteSrc" to="." method="_onSetTagDeleteSrc"]
+[connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/Delete" to="." method="_onSetTagDelete"]
+[connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/Export" to="." method="_onSetTagExport"]
+[connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/ExportDeleteSrc" to="." method="_onSetTagExportDeleteSrc"]
+[connection signal="text_submitted" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/GroupField" to="." method="_onGroupSubmitted"]
