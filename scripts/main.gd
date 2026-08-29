@@ -62,7 +62,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		showCurrentImage()
 	elif event.is_action_pressed("groupNew"):
-		if groupField.has_focus():
+		if get_viewport().gui_get_focus_owner() is LineEdit:
 			return
 		groupField.grab_focus()
 		get_viewport().set_input_as_handled()
@@ -178,6 +178,9 @@ func _onSetTagExportDeleteSrc() -> void:
 		incIndex()
 		showCurrentImage()
 
+func _onProjectNameSubmitted(_newText: String) -> void:
+	projectNameField.release_focus()
+
 func _onProjectNameFieldEditingToggled(toggledOn: bool) -> void:
 	if toggledOn and neverSetNameBefore and projectOpen:
 		neverSetNameBefore = false
@@ -191,6 +194,8 @@ func _onGroupSubmitted(newText: String) -> void:
 		groups.append(newText)
 	
 	photos[index].group = newText
+	
+	groupField.release_focus()
 
 func _onGroupCullingTimerTimeout() -> void:
 	var actualGroups: Array[String] = []
@@ -452,9 +457,9 @@ func export(photo: PhotoData, path: String):
 		"png":
 			image.save_png(path)
 		"jpg":
-			image.save_jpg(path)
+			image.save_jpg(path, 1.0)
 		"jpeg":
-			image.save_jpg(path)
+			image.save_jpg(path, 1.0)
 		"webp":
 			image.save_webp(path)
 		"bmp":

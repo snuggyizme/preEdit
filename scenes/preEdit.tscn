@@ -390,7 +390,7 @@ offset_right = 1920.0
 offset_bottom = 948.0
 script = ExtResource("7_233qu")
 textureRect = NodePath("TextureRect")
-minZoom = 0.2
+minZoom = 0.05
 maxZoom = 6.0
 colourLabel = NodePath("../../Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/ColourLabel")
 colourLabelPetRect = NodePath("../../Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/ColorRect")
@@ -423,6 +423,7 @@ mouse_filter = 2
 [connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/ExportAndReduce" to="." method="_onExportAndReduceButtonPressed"]
 [connection signal="editing_toggled" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/ProjectNameField" to="." method="_onProjectNameFieldEditingToggled"]
 [connection signal="text_changed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/ProjectNameField" to="." method="_onProjectNameFieldTextChanged"]
+[connection signal="text_submitted" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/ProjectNameField" to="." method="_onProjectNameSubmitted"]
 [connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Buttons/HBoxContainer/AutoAdvanceCheckBox" to="." method="_onAutoAdvanceCheckBoxPressed"]
 [connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/Keep" to="." method="_onSetTagKeep"]
 [connection signal="pressed" from="VBoxContainer/Panel/HBoxContainer/VBoxContainer/Info/HBoxContainer/DeleteSrc" to="." method="_onSetTagDeleteSrc"]

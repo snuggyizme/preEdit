@@ -42,6 +42,9 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 func _input(event: InputEvent) -> void:
+	if get_viewport().gui_get_focus_owner() is LineEdit:
+		return
+	
 	if event.is_action_pressed("resetPos"):
 		fitImage()
 	elif event.is_action_pressed("rotate"):
